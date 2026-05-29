@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAGO — Velas Aromáticas</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rosa: #FF6EC9;
+    --menta: #8AC7C3;
+    --lima: #AEF200;
+    --lila: #DC73FF;
+    --amarillo: #FDFD96;
+    --fondo: #1a0a1e;
+    --texto: #f8f0ff;
+    --card: rgba(255,255,255,0.06);
+    --borde: rgba(255,110,201,0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Josefin Sans', sans-serif;
+    background-color: var(--fondo);
+    color: var(--texto);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Textura de fondo */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(220,115,255,0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(255,110,201,0.10) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 80%, rgba(138,199,195,0.08) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body > * { position: relative; z-index: 1; }
+
+  /* Header */
+  header {
+    text-align: center;
+    padding: 3.5rem 2rem 2rem;
+    border-bottom: 1px solid var(--borde);
+    position: relative;
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--rosa), transparent);
+  }
+
+  .logo-ornamento {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.5em;
+    color: var(--rosa);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    font-weight: 300;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    color: var(--texto);
+    line-height: 1;
+    text-shadow: 0 0 60px rgba(220,115,255,0.3);
+  }
+
+  h1 span {
+    color: var(--rosa);
+    font-style: italic;
+  }
+
+  .subtitulo {
+    font-size: 0.7rem;
+    letter-spacing: 0.6em;
+    color: var(--menta);
+    text-transform: uppercase;
+    margin-top: 0.7rem;
+    font-weight: 200;
+  }
+
+  /* Navegación de pestañas */
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    padding: 0 2rem;
+    background: rgba(255,255,255,0.03);
+    border-bottom: 1px solid var(--borde);
+    overflow-x: auto;
+    flex-wrap: wrap;
+  }
+
+  nav button {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-weight: 300;
+    padding: 1.1rem 1.6rem;
+    background: none;
+    border: none;
+    color: rgba(248,240,255,0.5);
+    cursor: pointer;
+    position: relative;
+    transition: color 0.3s;
+    white-space: nowrap;
+  }
+
+  nav button::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: var(--rosa);
+    transition: width 0.3s;
+  }
+
+  nav button.activa {
+    color: var(--rosa);
+  }
+
+  nav button.activa::after { width: 60%; }
+  nav button:hover { color: var(--texto); }
+
+  /* Pestañas */
+  .tab { display: none; padding: 2.5rem 2rem; max-width: 900px; margin: 0 auto; }
+  .tab.activa { display: block; }
+
+  /* Títulos de sección */
+  .sec-titulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--lila);
+    margin-bottom: 0.3rem;
+    font-style: italic;
+  }
+
+  .sec-linea {
+    width: 50px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--rosa), transparent);
+    margin-bottom: 2rem;
+  }
+
+  /* Formulario de pedido */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .campo.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--menta);
+    font-weight: 300;
+  }
+
+  input, select, textarea {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 300;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--borde);
+    color: var(--texto);
+    padding: 0.75rem 1rem;
+    outline: none;
+    transition: border-color 0.3s, background 0.3s;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--rosa);
+    background: rgba(255,110,201,0.05);
+  }
+
+  select option { background: #1a0a1e; color: var(--texto); }
+
+  .btn-pedir {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    font-weight: 300;
+    padding: 1rem 3rem;
+    background: transparent;
+    border: 1px solid var(--rosa);
+    color: var(--rosa);
+    cursor: pointer;
+    transition: all 0.3s;
+    display: block;
+    margin: 1.5rem auto 0;
+  }
+
+  .btn-pedir:hover {
+    background: var(--rosa);
+    color: var(--fondo);
+  }
+
+  /* Precio destacado */
+  .precio-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5rem;
+    background: rgba(255,110,201,0.08);
+    border: 1px solid var(--borde);
+    padding: 0.8rem 1.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 2px;
+  }
+
+  .precio-item { text-align: center; }
+  .precio-nombre { font-size: 0.6rem; letter-spacing: 0.3em; color: var(--menta); }
+  .precio-monto {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    color: var(--amarillo);
+    font-weight: 400;
+  }
+
+  /* Recomendador */
+  .quiz-pregunta {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--texto);
+    margin-bottom: 1rem;
+    font-weight: 300;
+  }
+
+  .quiz-opciones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .quiz-btn {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 300;
+    padding: 0.8rem 1rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(220,115,255,0.25);
+    color: rgba(248,240,255,0.7);
+    cursor: pointer;
+    transition: all 0.25s;
+    border-radius: 2px;
+    text-align: left;
+  }
+
+  .quiz-btn:hover, .quiz-btn.sel {
+    border-color: var(--lila);
+    color: var(--lila);
+    background: rgba(220,115,255,0.1);
+  }
+
+  .resultado-aroma {
+    display: none;
+    background: rgba(174,242,0,0.08);
+    border: 1px solid rgba(174,242,0,0.3);
+    padding: 1.5rem;
+    border-radius: 2px;
+    margin-top: 1rem;
+  }
+
+  .resultado-aroma.visible { display: block; }
+
+  .resultado-aroma h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--lima);
+    margin-bottom: 0.5rem;
+  }
+
+  .resultado-aroma p {
+    font-size: 0.8rem;
+    color: rgba(248,240,255,0.75);
+    line-height: 1.7;
+    letter-spacing: 0.03em;
+  }
+
+  /* Pedidos */
+  .pedidos-controles {
+    display: flex;
+    gap: 0.7rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .filtro-btn {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-weight: 300;
+    padding: 0.5rem 1.2rem;
+    background: transparent;
+    border: 1px solid var(--borde);
+    color: rgba(248,240,255,0.5);
+    cursor: pointer;
+    transition: all 0.25s;
+    border-radius: 2px;
+  }
+
+  .filtro-btn.activo, .filtro-btn:hover {
+    border-color: var(--menta);
+    color: var(--menta);
+    background: rgba(138,199,195,0.08);
+  }
+
+  .pedidos-lista { display: flex; flex-direction: column; gap: 0.8rem; }
+
+  .pedido-card {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 1rem;
+    background: var(--card);
+    border: 1px solid var(--borde);
+    padding: 1rem 1.2rem;
+    border-radius: 2px;
+    transition: border-color 0.3s;
+  }
+
+  .pedido-card:hover { border-color: rgba(255,110,201,0.5); }
+
+  .pedido-nombre {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--texto);
+  }
+
+  .pedido-detalle {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: rgba(248,240,255,0.5);
+    margin-top: 0.2rem;
+  }
+
+  .estado-badge {
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    border: 1px solid;
+  }
+
+  .estado-pendiente {
+    color: var(--amarillo);
+    border-color: rgba(253,253,150,0.4);
+    background: rgba(253,253,150,0.08);
+  }
+
+  .estado-listo {
+    color: var(--lima);
+    border-color: rgba(174,242,0,0.4);
+    background: rgba(174,242,0,0.08);
+  }
+
+  .toggle-estado {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.8rem;
+    background: transparent;
+    border: 1px solid var(--borde);
+    color: rgba(248,240,255,0.4);
+    cursor: pointer;
+    transition: all 0.25s;
+    border-radius: 2px;
+  }
+
+  .toggle-estado:hover { border-color: var(--rosa); color: var(--rosa); }
+
+  .btn-eliminar {
+    background: transparent;
+    border: none;
+    color: rgba(255,110,201,0.4);
+    cursor: pointer;
+    font-size: 1rem;
+    transition: color 0.2s;
+    padding: 0 0.3rem;
+  }
+
+  .btn-eliminar:hover { color: var(--rosa); }
+
+  /* Costos */
+  .costos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .costo-card {
+    background: var(--card);
+    border: 1px solid var(--borde);
+    padding: 1.2rem;
+    border-radius: 2px;
+  }
+
+  .costo-titulo {
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--menta);
+    margin-bottom: 0.8rem;
+  }
+
+  .costo-fila {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    gap: 0.5rem;
+  }
+
+  .costo-fila:last-child { border-bottom: none; }
+
+  .costo-mat {
+    font-size: 0.75rem;
+    color: rgba(248,240,255,0.7);
+    letter-spacing: 0.05em;
+  }
+
+  .costo-input {
+    width: 70px;
+    text-align: right;
+    padding: 0.3rem 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .ganancia-resumen {
+    background: rgba(220,115,255,0.08);
+    border: 1px solid rgba(220,115,255,0.3);
+    padding: 1.5rem;
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+  }
+
+  .ganancia-titulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--lila);
+    margin-bottom: 1rem;
+  }
+
+  .ganancia-fila {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.4rem 0;
+    font-size: 0.8rem;
+    border-bottom: 1px solid rgba(220,115,255,0.1);
+  }
+
+  .ganancia-fila:last-child { border-bottom: none; font-weight: 400; }
+  .ganancia-fila span:last-child { color: var(--lima); font-weight: 400; }
+
+  .vacio-msg {
+    text-align: center;
+    padding: 3rem;
+    color: rgba(248,240,255,0.3);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+  }
+
+  /* Notificación */
+  .notif {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--rosa);
+    color: #1a0a1e;
+    padding: 0.8rem 1.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s;
+    z-index: 100;
+    pointer-events: none;
+  }
+
+  .notif.show { opacity: 1; transform: translateY(0); }
+
+  /* Vela decorativa */
+  .vela-deco {
+    text-align: center;
+    padding: 1rem;
+    color: var(--rosa);
+    font-size: 1.4rem;
+    letter-spacing: 0.5em;
+    opacity: 0.3;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--borde);
+    margin-top: 3rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    color: rgba(248,240,255,0.25);
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .costos-grid { grid-template-columns: 1fr; }
+    .quiz-opciones { grid-template-columns: 1fr; }
+    h1 { font-size: 3rem; }
+    nav { gap: 0; }
+    nav button { padding: 0.9rem 0.9rem; font-size: 0.55rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-ornamento">— Artesanal & Aromático —</div>
+  <h1>G<span>ag</span>o</h1>
+  <div class="subtitulo">Velas Aromáticas</div>
+</header>
+
+<nav>
+  <button class="activa" onclick="cambiarTab('pedido', this)">✦ Hacer Pedido</button>
+  <button onclick="cambiarTab('recomendaciones', this)">✦ Recomendaciones</button>
+  <button onclick="cambiarTab('seguimiento', this)">✦ Mis Pedidos</button>
+  <button onclick="cambiarTab('costos', this)">✦ Costos & Ganancias</button>
+</nav>
+
+<!-- TAB: PEDIDO -->
+<div class="tab activa" id="tab-pedido">
+  <div class="sec-titulo">Realiza tu pedido</div>
+  <div class="sec-linea"></div>
+
+  <div class="precio-box">
+    <div class="precio-item">
+      <div class="precio-nombre">Vela Chica</div>
+      <div class="precio-monto">$65</div>
+    </div>
+    <div style="width:1px; height:40px; background:var(--borde);"></div>
+    <div class="precio-item">
+      <div class="precio-nombre">Vela Grande</div>
+      <div class="precio-monto">$90</div>
+    </div>
+  </div>
+
+  <div class="form-grid">
+    <div class="campo">
+      <label>Tu nombre</label>
+      <input type="text" id="p-nombre" placeholder="Nombre completo">
+    </div>
+    <div class="campo">
+      <label>Número de teléfono</label>
+      <input type="tel" id="p-telefono" placeholder="Ej. 81 1234 5678">
+    </div>
+    <div class="campo full">
+      <label>Dirección de entrega</label>
+      <input type="text" id="p-direccion" placeholder="Calle, número, colonia, ciudad">
+    </div>
+    <div class="campo">
+      <label>Aroma</label>
+      <select id="p-aroma">
+        <option value="">— Elige tu aroma —</option>
+        <option value="Vainilla">🤍 Vainilla</option>
+        <option value="Lavanda">💜 Lavanda</option>
+        <option value="Canela">🧡 Canela</option>
+        <option value="Madera">🤎 Madera</option>
+        <option value="Limón">💛 Limón</option>
+        <option value="Frutos Rojos">❤️ Frutos Rojos</option>
+        <option value="Blueberry">💙 Blueberry</option>
+        <option value="Bebé">🩷 Bebé</option>
+      </select>
+    </div>
+    <div class="campo">
+      <label>Tamaño</label>
+      <select id="p-tamaño">
+        <option value="">— Elige el tamaño —</option>
+        <option value="Chica — $65">Chica — $65</option>
+        <option value="Grande — $90">Grande — $90</option>
+      </select>
+    </div>
+    <div class="campo full">
+      <label>Nota especial (opcional)</label>
+      <textarea id="p-nota" rows="2" placeholder="Dedicatoria, fecha especial, instrucciones..."></textarea>
+    </div>
+  </div>
+
+  <button class="btn-pedir" onclick="agregarPedido()">Confirmar Pedido</button>
+</div>
+
+<!-- TAB: RECOMENDACIONES -->
+<div class="tab" id="tab-recomendaciones">
+  <div class="sec-titulo">Encuentra tu aroma</div>
+  <div class="sec-linea"></div>
+
+  <div id="quiz">
+    <div class="quiz-pregunta">¿Cómo describes tu estado de ánimo ideal?</div>
+    <div class="quiz-opciones">
+      <button class="quiz-btn" onclick="responder(0, 0, this)">Tranquila y relajada</button>
+      <button class="quiz-btn" onclick="responder(0, 1, this)">Energizada y alegre</button>
+      <button class="quiz-btn" onclick="responder(0, 2, this)">Acogedora y cálida</button>
+      <button class="quiz-btn" onclick="responder(0, 3, this)">Sofisticada y serena</button>
+    </div>
+
+    <div class="quiz-pregunta">¿Qué lugar te hace sentir en paz?</div>
+    <div class="quiz-opciones">
+      <button class="quiz-btn" onclick="responder(1, 0, this)">Un jardín en primavera</button>
+      <button class="quiz-btn" onclick="responder(1, 1, this)">Una cocina con canela</button>
+      <button class="quiz-btn" onclick="responder(1, 2, this)">Un bosque al amanecer</button>
+      <button class="quiz-btn" onclick="responder(1, 3, this)">Una tarde en la playa</button>
+    </div>
+
+    <div class="quiz-pregunta">¿Cuándo usarías más tu vela?</div>
+    <div class="quiz-opciones">
+      <button class="quiz-btn" onclick="responder(2, 0, this)">Para dormir mejor</button>
+      <button class="quiz-btn" onclick="responder(2, 1, this)">En reuniones con amigas</button>
+      <button class="quiz-btn" onclick="responder(2, 2, this)">Trabajando o leyendo</button>
+      <button class="quiz-btn" onclick="responder(2, 3, this)">Meditando o haciendo yoga</button>
+    </div>
+
+    <div class="quiz-pregunta">¿Con qué color te identificas hoy?</div>
+    <div class="quiz-opciones">
+      <button class="quiz-btn" onclick="responder(3, 0, this)">Lila y lavanda</button>
+      <button class="quiz-btn" onclick="responder(3, 1, this)">Amarillo y verde brillante</button>
+      <button class="quiz-btn" onclick="responder(3, 2, this)">Rosa y melocotón</button>
+      <button class="quiz-btn" onclick="responder(3, 3, this)">Azul y gris perla</button>
+    </div>
+
+    <button class="btn-pedir" onclick="calcularAroma()" style="margin-top:1rem;">Ver mi aroma ideal ✦</button>
+  </div>
+
+  <div class="resultado-aroma" id="resultado-aroma">
+    <h3 id="res-nombre"></h3>
+    <p id="res-desc"></p>
+  </div>
+</div>
+
+<!-- TAB: SEGUIMIENTO -->
+<div class="tab" id="tab-seguimiento">
+  <div class="sec-titulo">Estado de pedidos</div>
+  <div class="sec-linea"></div>
+
+  <div class="pedidos-controles">
+    <button class="filtro-btn activo" onclick="filtrarPedidos('todos', this)">Todos</button>
+    <button class="filtro-btn" onclick="filtrarPedidos('Pendiente', this)">Pendientes</button>
+    <button class="filtro-btn" onclick="filtrarPedidos('Listo', this)">Listos</button>
+  </div>
+
+  <div class="pedidos-lista" id="pedidos-lista">
+    <div class="vacio-msg">No hay pedidos aún.<br>¡Realiza el primero!</div>
+  </div>
+</div>
+
+<!-- TAB: COSTOS -->
+<div class="tab" id="tab-costos">
+  <div class="sec-titulo">Costos & Ganancias</div>
+  <div class="sec-linea"></div>
+
+  <div class="costos-grid">
+    <div class="costo-card">
+      <div class="costo-titulo">Vela Chica — Materiales</div>
+      <div class="costo-fila">
+        <span class="costo-mat">🕯 Cera</span>
+        <input type="number" class="costo-input" id="mc-cera" value="15" min="0" oninput="calcularGanancias()">
+      </div>
+      <div class="costo-fila">
+        <span class="costo-mat">🔥 Pávilo</span>
+        <input type="number" class="costo-input" id="mc-pavilo" value="3" min="0" oninput="calcularGanancias()">
+      </div>
+      <div class="costo-fila">
+        <span class="costo-mat">💐 Aroma</span>
+        <input type="number" class="costo-input" id="mc-aroma" value="8" min="0" oninput="calcularGanancias()">
+      </div>
+      <div class="costo-fila">
+        <span class="costo-mat">🏺 Recipiente chico</span>
+        <input type="number" class="costo-input" id="mc-recipiente" value="10" min="0" oninput="calcularGanancias()">
+      </div>
+    </div>
+
+    <div class="costo-card">
+      <div class="costo-titulo">Vela Grande — Materiales</div>
+      <div class="costo-fila">
+        <span class="costo-mat">🕯 Cera</span>
+        <input type="number" class="costo-input" id="mg-cera" value="25" min="0" oninput="calcularGanancias()">
+      </div>
+      <div class="costo-fila">
+        <span class="costo-mat">🔥 Pávilo</span>
+        <input type="number" class="costo-input" id="mg-pavilo" value="3" min="0" oninput="calcularGanancias()">
+      </div>
+      <div class="costo-fila">
+        <span class="costo-mat">💐 Aroma</span>
+        <input type="number" class="costo-input" id="mg-aroma" value="12" min="0" oninput="calcularGanancias()">
+      </div>
+      <div class="costo-fila">
+        <span class="costo-mat">🏺 Recipiente grande</span>
+        <input type="number" class="costo-input" id="mg-recipiente" value="18" min="0" oninput="calcularGanancias()">
+      </div>
+    </div>
+  </div>
+
+  <div class="ganancia-resumen">
+    <div class="ganancia-titulo">✦ Resumen de ganancias por vela</div>
+    <div class="ganancia-fila">
+      <span>Precio de venta — Chica</span>
+      <span style="color:var(--amarillo)">$65.00</span>
+    </div>
+    <div class="ganancia-fila">
+      <span>Costo total — Chica</span>
+      <span id="res-costo-chica" style="color:rgba(248,240,255,0.6)">$36.00</span>
+    </div>
+    <div class="ganancia-fila" style="margin-top:0.5rem; border-top:1px solid rgba(220,115,255,0.2); padding-top:0.5rem; font-family:'Cormorant Garamond',serif; font-size:1rem; font-style:italic;">
+      <span>Ganancia Vela Chica</span>
+      <span id="res-ganancia-chica">$29.00</span>
+    </div>
+
+    <div style="height:1rem;"></div>
+
+    <div class="ganancia-fila">
+      <span>Precio de venta — Grande</span>
+      <span style="color:var(--amarillo)">$90.00</span>
+    </div>
+    <div class="ganancia-fila">
+      <span>Costo total — Grande</span>
+      <span id="res-costo-grande" style="color:rgba(248,240,255,0.6)">$58.00</span>
+    </div>
+    <div class="ganancia-fila" style="margin-top:0.5rem; border-top:1px solid rgba(220,115,255,0.2); padding-top:0.5rem; font-family:'Cormorant Garamond',serif; font-size:1rem; font-style:italic;">
+      <span>Ganancia Vela Grande</span>
+      <span id="res-ganancia-grande">$32.00</span>
+    </div>
+  </div>
+
+  <div class="ganancia-resumen" id="resumen-pedidos" style="display:none; border-color:rgba(174,242,0,0.3); background:rgba(174,242,0,0.06);">
+    <div class="ganancia-titulo" style="color:var(--lima);">✦ Ganancias totales de pedidos registrados</div>
+    <div class="ganancia-fila">
+      <span>Pedidos chicas</span>
+      <span id="res-total-chicas" style="color:rgba(248,240,255,0.6)">0 velas</span>
+    </div>
+    <div class="ganancia-fila">
+      <span>Pedidos grandes</span>
+      <span id="res-total-grandes" style="color:rgba(248,240,255,0.6)">0 velas</span>
+    </div>
+    <div class="ganancia-fila" style="margin-top:0.5rem; border-top:1px solid rgba(174,242,0,0.2); padding-top:0.5rem; font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-style:italic;">
+      <span>Ganancia estimada total</span>
+      <span id="res-ganancia-total">$0.00</span>
+    </div>
+  </div>
+</div>
+
+<div class="vela-deco">· · ✦ · ·</div>
+<footer>GAGO Velas Aromáticas — Hecho con amor artesanal</footer>
+
+<div class="notif" id="notif"></div>
+
+<script>
+let pedidos = JSON.parse(localStorage.getItem('gagoPedidos') || '[]');
+let filtroActual = 'todos';
+let respuestas = [null, null, null, null];
+
+function cambiarTab(id, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('activa'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('activa'));
+  document.getElementById('tab-' + id).classList.add('activa');
+  btn.classList.add('activa');
+  if (id === 'seguimiento') renderPedidos();
+  if (id === 'costos') { calcularGanancias(); renderResumenCostos(); }
+}
+
+function mostrarNotif(msg) {
+  const n = document.getElementById('notif');
+  n.textContent = msg;
+  n.classList.add('show');
+  setTimeout(() => n.classList.remove('show'), 2500);
+}
+
+function agregarPedido() {
+  const nombre = document.getElementById('p-nombre').value.trim();
+  const telefono = document.getElementById('p-telefono').value.trim();
+  const direccion = document.getElementById('p-direccion').value.trim();
+  const aroma = document.getElementById('p-aroma').value;
+  const tamaño = document.getElementById('p-tamaño').value;
+  const nota = document.getElementById('p-nota').value.trim();
+
+  if (!nombre || !telefono || !direccion || !aroma || !tamaño) {
+    mostrarNotif('Completa todos los campos ✦');
+    return;
+  }
+
+  const pedido = {
+    id: Date.now(),
+    nombre, telefono, direccion, aroma, tamaño, nota,
+    estado: 'Pendiente',
+    fecha: new Date().toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' })
+  };
+
+  pedidos.unshift(pedido);
+  localStorage.setItem('gagoPedidos', JSON.stringify(pedidos));
+
+  document.getElementById('p-nombre').value = '';
+  document.getElementById('p-telefono').value = '';
+  document.getElementById('p-direccion').value = '';
+  document.getElementById('p-aroma').value = '';
+  document.getElementById('p-tamaño').value = '';
+  document.getElementById('p-nota').value = '';
+
+  mostrarNotif('¡Pedido registrado! ✦');
+}
+
+function renderPedidos() {
+  const lista = document.getElementById('pedidos-lista');
+  const filtrados = filtroActual === 'todos' ? pedidos : pedidos.filter(p => p.estado === filtroActual);
+
+  if (filtrados.length === 0) {
+    lista.innerHTML = '<div class="vacio-msg">No hay pedidos' + (filtroActual !== 'todos' ? ' ' + filtroActual.toLowerCase() + 's' : '') + ' aún.</div>';
+    return;
+  }
+
+  lista.innerHTML = filtrados.map(p => `
+    <div class="pedido-card" id="pcard-${p.id}">
+      <div>
+        <div class="pedido-nombre">${p.nombre}</div>
+        <div class="pedido-detalle">${p.aroma} · ${p.tamaño.split('—')[0].trim()} · ${p.fecha}</div>
+        <div class="pedido-detalle" style="margin-top:2px;opacity:0.6;">${p.telefono} · ${p.direccion}</div>
+        ${p.nota ? `<div class="pedido-detalle" style="font-style:italic;opacity:0.5;margin-top:3px;">"${p.nota}"</div>` : ''}
+      </div>
+      <span class="estado-badge ${p.estado === 'Listo' ? 'estado-listo' : 'estado-pendiente'}">${p.estado}</span>
+      <div style="display:flex;flex-direction:column;gap:0.4rem;align-items:flex-end;">
+        <button class="toggle-estado" onclick="toggleEstado(${p.id})">${p.estado === 'Listo' ? 'Reabrir' : 'Marcar listo'}</button>
+        <button class="btn-eliminar" onclick="eliminarPedido(${p.id})" title="Eliminar">✕</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleEstado(id) {
+  const p = pedidos.find(x => x.id === id);
+  if (!p) return;
+  p.estado = p.estado === 'Listo' ? 'Pendiente' : 'Listo';
+  localStorage.setItem('gagoPedidos', JSON.stringify(pedidos));
+  renderPedidos();
+  renderResumenCostos();
+}
+
+function eliminarPedido(id) {
+  pedidos = pedidos.filter(x => x.id !== id);
+  localStorage.setItem('gagoPedidos', JSON.stringify(pedidos));
+  renderPedidos();
+  renderResumenCostos();
+}
+
+function filtrarPedidos(f, btn) {
+  filtroActual = f;
+  document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('activo'));
+  btn.classList.add('activo');
+  renderPedidos();
+}
+
+// Quiz
+function responder(pregunta, opcion, btn) {
+  respuestas[pregunta] = opcion;
+  const grupo = btn.parentElement;
+  grupo.querySelectorAll('.quiz-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+function calcularAroma() {
+  const aromas = [
+    { nombre: 'Lavanda', desc: 'Eres una persona que busca calma y equilibrio. La lavanda es perfecta para ti: relajante, floral y suave, te ayudará a desconectarte del mundo y encontrar tu centro en cada momento.' },
+    { nombre: 'Vainilla', desc: 'Cálida, dulce y acogedora, igual que tú. La vainilla crea ese ambiente de hogar perfecto, ideal para quienes aman los momentos sencillos y llenos de ternura.' },
+    { nombre: 'Limón', desc: 'Fresca, vibrante y llena de energía. El limón es el aroma de las personas que irradian luz y positividad. Perfecta para llenar tus espacios de buena vibra y claridad mental.' },
+    { nombre: 'Madera', desc: 'Sofisticada y arraigada. El aroma a madera te conecta con la naturaleza y transmite una elegancia serena. Perfecta para quienes aprecian lo auténtico y lo refinado.' },
+    { nombre: 'Canela', desc: 'Intensa, especiada y llena de carácter. La canela es para quienes tienen una personalidad fuerte y apasionada que ama el calor y la profundidad en cada aspecto de su vida.' },
+    { nombre: 'Frutos Rojos', desc: 'Apasionada, vibrante y romántica. Los frutos rojos te envuelven en una atmósfera de amor y alegría, perfecta para las personas que viven intensamente y con el corazón abierto.' },
+    { nombre: 'Blueberry', desc: 'Dulce con un toque inesperado, igual que tu personalidad. El blueberry es para quienes son especiales y únicos, con un carisma que atrae a todos a tu alrededor.' },
+    { nombre: 'Bebé', desc: 'Tierna, pura y reconfortante. El aroma bebé es para las personas con alma dulce que aman cuidar y ser cuidadas, creando espacios llenos de amor y calidez.' }
+  ];
+
+  const contestadas = respuestas.filter(r => r !== null).length;
+  if (contestadas < 2) {
+    mostrarNotif('Responde al menos 2 preguntas ✦');
+    return;
+  }
+
+  const suma = respuestas.filter(r => r !== null).reduce((a, b) => a + b, 0);
+  const idx = suma % aromas.length;
+  const aroma = aromas[idx];
+
+  document.getElementById('res-nombre').textContent = '✦ Tu aroma es: ' + aroma.nombre;
+  document.getElementById('res-desc').textContent = aroma.desc;
+  document.getElementById('resultado-aroma').classList.add('visible');
+  document.getElementById('resultado-aroma').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// Costos
+function calcularGanancias() {
+  const precio_chica = 65;
+  const precio_grande = 90;
+
+  const costoChica = (+document.getElementById('mc-cera').value || 0) +
+                     (+document.getElementById('mc-pavilo').value || 0) +
+                     (+document.getElementById('mc-aroma').value || 0) +
+                     (+document.getElementById('mc-recipiente').value || 0);
+
+  const costoGrande = (+document.getElementById('mg-cera').value || 0) +
+                      (+document.getElementById('mg-pavilo').value || 0) +
+                      (+document.getElementById('mg-aroma').value || 0) +
+                      (+document.getElementById('mg-recipiente').value || 0);
+
+  const ganChica = precio_chica - costoChica;
+  const ganGrande = precio_grande - costoGrande;
+
+  document.getElementById('res-costo-chica').textContent = '$' + costoChica.toFixed(2);
+  document.getElementById('res-ganancia-chica').textContent = '$' + ganChica.toFixed(2);
+  document.getElementById('res-costo-grande').textContent = '$' + costoGrande.toFixed(2);
+  document.getElementById('res-ganancia-grande').textContent = '$' + ganGrande.toFixed(2);
+
+  document.getElementById('res-ganancia-chica').style.color = ganChica >= 0 ? 'var(--lima)' : '#ff6b6b';
+  document.getElementById('res-ganancia-grande').style.color = ganGrande >= 0 ? 'var(--lima)' : '#ff6b6b';
+
+  renderResumenCostos(ganChica, ganGrande);
+}
+
+function renderResumenCostos(ganChica, ganGrande) {
+  if (pedidos.length === 0) {
+    document.getElementById('resumen-pedidos').style.display = 'none';
+    return;
+  }
+
+  if (ganChica === undefined) {
+    const costoChica = (+document.getElementById('mc-cera').value || 0) +
+                       (+document.getElementById('mc-pavilo').value || 0) +
+                       (+document.getElementById('mc-aroma').value || 0) +
+                       (+document.getElementById('mc-recipiente').value || 0);
+    const costoGrande = (+document.getElementById('mg-cera').value || 0) +
+                        (+document.getElementById('mg-pavilo').value || 0) +
+                        (+document.getElementById('mg-aroma').value || 0) +
+                        (+document.getElementById('mg-recipiente').value || 0);
+    ganChica = 65 - costoChica;
+    ganGrande = 90 - costoGrande;
+  }
+
+  const chicas = pedidos.filter(p => p.tamaño.includes('Chica')).length;
+  const grandes = pedidos.filter(p => p.tamaño.includes('Grande')).length;
+  const total = (chicas * ganChica) + (grandes * ganGrande);
+
+  document.getElementById('res-total-chicas').textContent = chicas + ' vela' + (chicas !== 1 ? 's' : '');
+  document.getElementById('res-total-grandes').textContent = grandes + ' vela' + (grandes !== 1 ? 's' : '');
+  document.getElementById('res-ganancia-total').textContent = '$' + total.toFixed(2);
+  document.getElementById('res-ganancia-total').style.color = total >= 0 ? 'var(--lima)' : '#ff6b6b';
+  document.getElementById('resumen-pedidos').style.display = 'block';
+}
+
+// Init
+calcularGanancias();
+</script>
+</body>
+</html>
